@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay with Kasa</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%231f6f54'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>K</text></svg>">
+<link rel="stylesheet" href="/app.css">
+<script type="importmap">{ "imports": {
+  "@solana/web3.js": "https://esm.sh/@solana/web3.js@1.98.0",
+  "qrcode": "https://esm.sh/qrcode@1.5.4"
+} }</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><span class="mark">K</span> Kasa</a>
+    <span class="pill">Secure checkout · Solana</span>
+  </header>
+
+  <div class="card hidden" id="bad"><b>This payment link is broken.</b><p class="muted">Ask the shop for a new link or QR code.</p></div>
+
+  <div id="main" class="hidden">
+    <div class="sub" id="to"></div>
+    <div class="big-amount" id="fiat"></div>
+    <div class="sub" id="usdc" style="margin-bottom:22px">&nbsp;</div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Choose how to pay</h2>
+        <div id="connectBox">
+          <button class="primary big" id="connect" style="margin-top:0">Connect wallet</button>
+          <div class="hint" style="text-align:center">Phantom, Solflare or Backpack. Kasa only reads your balances until you approve a payment.</div>
+          <details style="margin-top:14px"><summary class="muted" style="cursor:pointer">Just looking? Preview with any wallet address</summary>
+            <div class="row" style="margin-top:8px"><input id="peek" placeholder="Solana wallet address"><button class="fit" id="peekBtn">Preview</button></div>
+          </details>
+        </div>
+        <div class="hint hidden" id="who"></div>
+        <div class="tokens" id="tokens"></div>
+        <div class="err hidden" id="err"></div>
+        <details style="margin-top:16px"><summary class="muted" style="cursor:pointer">No wallet on this device? Pay USDC from your phone</summary>
+          <div class="qr" style="margin-top:10px;border:0"><img id="qrSp" alt="Solana Pay QR" style="max-width:220px"><span>Scan with Phantom or Solflare (Solana Pay)</span></div>
+        </details>
+      </section>
+
+      <section class="card" id="detail">
+        <div class="empty" id="detailEmpty">Pick a token to see exactly what you'll pay, and whether it's a fair deal.</div>
+        <div class="hidden" id="detailBody">
+          <h2>2. Check and pay</h2>
+          <dl class="kv" id="sum"></dl>
+          <div style="margin-top:16px" id="checks"></div>
+          <button class="primary big" id="payBtn">Pay</button>
+          <div class="hint" style="text-align:center">Quote refreshes in <span class="timer" id="timer">20</span> s · max slippage 0.5%</div>
+        </div>
+        <div class="hidden receipt" id="done">
+          <div class="tick">✓</div>
+          <h2 id="doneTitle">Paid</h2>
+          <dl class="kv" id="doneKv" style="text-align:left"></dl>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <span>Prices, liquidity and token safety data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Coingecko API</a> · Swaps by Jupiter</span>
+    <span>Not financial advice. Kasa never holds funds. <a href="/#assistant">Ask the Kasa payment desk</a></span>
+  </footer>
+</div>
+<script type="module" src="/js/pay.js"></script>
+</body>
+</html>

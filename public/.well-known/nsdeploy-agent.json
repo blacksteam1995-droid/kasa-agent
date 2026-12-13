@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "kasa_payment_desk",
+  "front_man": "kasa_cashier",
+  "available": false,
+  "reason": "The assistant runs in the visitor's browser; Kasa publishes no MCP facade."
+}

@@ -1,0 +1,82 @@
+{
+  "brand": "Kasa Payment Desk",
+  "networks": [
+    {
+      "name": "kasa_payment_desk",
+      "front_man": "kasa_cashier",
+      "hocon": "./kasa_payment_desk.network.json",
+      "description": "Ask which Solana tokens in a wallet can pay a hryvnia bill at a fair price, or whether a token is safe and liquid enough to accept.",
+      "tags": [
+        "agentified-website",
+        "payments",
+        "solana",
+        "ukraine"
+      ],
+      "sample_queries": [
+        "Which tokens in wallet 4gtnFprfzM2CRtRZeh8BuscNFTKvkvF4Cfzb1uneuAJs can pay a 450 UAH bill, and at a fair price?",
+        "Is the token DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 safe and liquid enough to accept as payment?",
+        "What is today's USDC rate in hryvnia, and is a payment open on this page?",
+        "Create a 450 UAH payment for Coffee Lviv, 2 x flat white, paid to wallet E9LBfA9FkqXnNF86WqN4fQJmDNUEevJruvGUJ1tPDA8E.",
+        "Pay the 450 UAH from my wallet for me, and refund me tomorrow if the price drops."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Kasa calls no partner sites; other agent sites may call Kasa's network and get the two public reads its bridge shares."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kasa_payment_desk",
+    "front_man": "kasa_cashier",
+    "available": false,
+    "reason": "The assistant runs in the visitor's browser; Kasa publishes no MCP facade."
+  },
+  "theme": {
+    "primary": "#1f6f54"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kasa_payment_desk",
+        "front_man": "kasa_cashier",
+        "aliases": [
+          "kasa_payment_desk",
+          "kasa_cashier"
+        ],
+        "url": "kasa_payment_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_checkout_state",
+      "quote_payment_options",
+      "check_token",
+      "create_invoice"
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasa: price in your currency, get paid in any Solana token</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%231f6f54'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>K</text></svg>">
+<link rel="stylesheet" href="/app.css">
+<script type="importmap">{ "imports": {
+  "@solana/web3.js": "https://esm.sh/@solana/web3.js@1.98.0",
+  "qrcode": "https://esm.sh/qrcode@1.5.4"
+} }</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><span class="mark">K</span> Kasa</a>
+    <span class="pill" id="mode">Solana mainnet</span>
+  </header>
+
+  <h1>Price in hryvnia. Get paid in any Solana token.</h1>
+  <p class="lead">A checkout for small shops and freelancers. You set the price in your own currency. Your customer pays with whatever they hold: SOL, JUP, BONK or 1,000 other tokens. You always receive the exact amount in USDC, priced with live Coingecko data.</p>
+
+  <div class="grid">
+    <form class="card" id="form" autocomplete="off">
+      <h2>New payment</h2>
+      <label for="amount">Amount</label>
+      <div class="row amount">
+        <input id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="450" required>
+        <select id="fiat" class="fit"></select>
+      </div>
+      <div class="hint" id="rate">&nbsp;</div>
+
+      <label for="merchant">Your Solana wallet (USDC arrives here)</label>
+      <div class="row">
+        <input id="merchant" placeholder="Paste your wallet address" required>
+        <button type="button" class="fit" id="connect">Connect</button>
+      </div>
+
+      <label for="label">Shop name</label>
+      <input id="label" maxlength="40" placeholder="Coffee Lviv">
+
+      <label for="memo">What is it for? <span class="muted">(optional)</span></label>
+      <input id="memo" maxlength="60" placeholder="2 × flat white">
+
+      <button class="primary big" id="create">Create payment</button>
+      <div class="err hidden" id="formErr"></div>
+    </form>
+
+    <section class="card" id="invoice">
+      <div class="empty" id="empty">
+        Your payment QR codes appear here.<br>Show them on the counter or send the link.
+      </div>
+      <div class="hidden" id="inv">
+        <div class="sub" id="invTo"></div>
+        <div class="big-amount" id="invFiat"></div>
+        <div class="sub" id="invUsdc"></div>
+        <div class="qrs">
+          <div class="qr"><img id="qrPay" alt="Checkout QR"><b>Any token</b><span>Opens the Kasa checkout</span></div>
+          <div class="qr"><img id="qrSp" alt="Solana Pay QR"><b>USDC by Solana Pay</b><span>Scan in Phantom or Solflare</span></div>
+        </div>
+        <div class="copy"><input id="link" readonly><button type="button" id="copyBtn" class="fit">Copy link</button></div>
+        <div class="status" id="status"><span class="dot"></span><span id="statusText">Waiting for payment…</span></div>
+        <dl class="kv hidden" id="paidKv"></dl>
+        <button type="button" class="big" id="again">New payment</button>
+      </div>
+    </section>
+  </div>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the Kasa payment desk</h2>
+    <p>Ask which tokens in a Solana wallet can pay a hryvnia bill at a fair price, whether a token is safe and liquid enough to accept, or have it create a payment link. It reads Kasa's live Coingecko, Jupiter and Solana data and never signs or sends a payment. Other sites' assistants can ask it too.</p>
+    <p class="assistant-note">Your messages and this page's data (the open invoice, the form and any wallet or token address you give) go to the LLM provider you choose in the settings below. Payments are always approved by the payer in their own wallet.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Prices and token data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Coingecko API</a> · Swaps by Jupiter · Built for the Long Tail hackathon</span>
+    <span>Kasa never holds funds. Payments go wallet to wallet.</span>
+  </footer>
+</div>
+<script type="module" src="/js/merchant.js"></script>
+<!-- The assistant boots separately: if it fails, the merchant form above keeps working. -->
+<script type="module" src="/site.js"></script>
+</body>
+</html>

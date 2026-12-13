@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kasa_payment_desk",
+      "front_man": "kasa_cashier",
+      "aliases": [
+        "kasa_payment_desk",
+        "kasa_cashier"
+      ],
+      "url": "kasa_payment_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
