@@ -19,7 +19,7 @@ This copy turns Kasa into an **open agentic website** (per the [Worldwide Agenti
 | | |
 | --- | --- |
 | Network | `kasa_payment_desk` (one agent, `kasa_cashier`) |
-| Network URL | `https://<host>/kasa_payment_desk` (the folder that holds `agent-manifest.json`, then the network name) |
+| Network URL | `https://kasa-agent.onrender.com/kasa_payment_desk` (the folder that holds `agent-manifest.json`, then the network name) |
 | Default model | `alibaba/qwen3.8-flash` on hosted Otari, with your own key (BYOK). **⚙ AI model settings** also offers *Connect with Otari*, *Connect with OpenRouter*, or any OpenAI-compatible provider. |
 | Data it reads | Only Kasa's actions below. No facts are written into its instructions. |
 
@@ -38,7 +38,7 @@ There is no `irreversible` action: nothing in Kasa can move money without the pa
 
 ### How other agent sites call Kasa
 
-1. Put Kasa's network URL in the calling agent's `tools`, e.g. `"https://<host>/kasa_payment_desk"`, add `"https://<host>"` to `allowed_peers` in your `agent-manifest.json`, and a `link_labels` entry such as `"Kasa Payment Desk"`.
+1. Put Kasa's network URL in the calling agent's `tools`, e.g. `"https://kasa-agent.onrender.com/kasa_payment_desk"`, add `"https://kasa-agent.onrender.com"` to `allowed_peers` in your `agent-manifest.json`, and a `link_labels` entry such as `"Kasa Payment Desk"`.
 2. Your visitor sees a consent card, then your runtime loads Kasa's `agent-manifest.json`, `kasa_payment_desk.network.json`, `links.json` and the hidden-frame bridge `bridge/action-bridge.html`, and runs `kasa_cashier` in your visitor's browser, on your visitor's key and model.
 3. Kasa's bridge (`public/bridge/bridge-actions.js`) shares exactly two reads, with every site (`callerOrigins: ["*"]`): **`quote_payment_options`** and **`check_token`**. They return public onchain data for an address the caller supplies, nothing personal and nothing from a Kasa visitor's session. They run in a hidden frame on Kasa's origin, through Kasa's own `/api` proxies. Calling sites get no write and no page state, so their assistant points to Kasa for creating a payment.
 4. A good request: *"Can wallet 4gtn…uAJs pay 450 UAH, and with which tokens?"* (under 140 characters, no names, emails or phone numbers).
@@ -46,7 +46,7 @@ There is no `irreversible` action: nothing in Kasa can move money without the pa
 Check it from the command line with the agentic-web repository's skill script:
 
 ```bash
-node skills/agentify-website/scripts/check_partner.mjs https://<host>/kasa_payment_desk
+node skills/agentify-website/scripts/check_partner.mjs https://kasa-agent.onrender.com/kasa_payment_desk
 ```
 
 ### Privacy and keys

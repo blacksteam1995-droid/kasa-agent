@@ -4,7 +4,7 @@
 
 **One-liner:** An open agentic checkout for Ukrainian small merchants. It tells people, and other websites' agents, which Solana tokens in a wallet can pay a hryvnia bill at a fair price, using live onchain data only, and it never touches the money.
 
-**Live site:** `https://<host>/` · **Network URL for peers:** `https://<host>/kasa_payment_desk`
+**Live site:** `https://kasa-agent.onrender.com/` · **Network URL for peers:** `https://kasa-agent.onrender.com/kasa_payment_desk`
 
 ## The problem
 
@@ -30,7 +30,7 @@ Kasa Payment Desk turns Kasa into an open agentic website:
 
 1. **The site exposes its own capabilities to agents, grounded in its real functions.** Every fact comes from a `website_*` action that wraps the code the checkout itself runs. We moved the checkout's rules out of `pay.js` into `checkout-core.js`, and both the page and the agent call them. There is no copied business logic and no facts in prompts. The merchant page exports `App.page` (`getState`, `createInvoice`), and its own form calls the same method. Effects are declared (`read`, `write`), and nothing that moves money is exposed at all.
 2. **Bring your own model, running in the visitor's browser.** The network (`kasa_payment_desk.network.json`) runs client-side in the agentify-website runtime. The default is hosted Otari with `alibaba/qwen3.8-flash`, and the visitor can use their own key, *Connect with Otari*, *Connect with OpenRouter*, or any OpenAI-compatible provider. Kasa pays nothing per chat and holds no user keys. The page works fully if the assistant fails to load.
-3. **Open, linkable networks: sites call sites.** Kasa publishes `agent-manifest.json`, its network file, `links.json`, `agent-mcp.json`, `.well-known/nsdeploy.json`, `.well-known/nsdeploy-agent.json` and an action bridge, with `Access-Control-Allow-Origin: *` on those files only. Any agentic site adds `https://<host>/kasa_payment_desk` to its tools and gets Kasa's two public reads after its visitor agrees on a consent card. `check_partner.mjs` from the skill confirms it can be called from other sites.
+3. **Open, linkable networks: sites call sites.** Kasa publishes `agent-manifest.json`, its network file, `links.json`, `agent-mcp.json`, `.well-known/nsdeploy.json`, `.well-known/nsdeploy-agent.json` and an action bridge, with `Access-Control-Allow-Origin: *` on those files only. Any agentic site adds `https://kasa-agent.onrender.com/kasa_payment_desk` to its tools and gets Kasa's two public reads after its visitor agrees on a consent card. `check_partner.mjs` from the skill confirms it can be called from other sites.
 
 ## Sample queries
 
@@ -44,7 +44,7 @@ Kasa Payment Desk turns Kasa into an open agentic website:
 
 **On the live site**
 
-1. Open `https://<host>/` (free hosting: the first load can take about 50 s to wake up).
+1. Open `https://kasa-agent.onrender.com/` (free hosting: the first load can take about 50 s to wake up).
 2. Scroll to **Ask the Kasa payment desk**. Open **⚙ AI model settings** and choose *Connect with Otari* or *Connect with OpenRouter*, or paste your own key. Use a key with a low spending limit.
 3. Try the sample queries above. To compare with the page, open the checkout preview: create a payment, open the **Any token** link and preview the same wallet. The amounts and badges come from the same code. Live quotes move every few seconds, so small differences are expected.
 4. Afterwards, select **Delete setup** under **Advanced settings (optional)** and close the tab.
@@ -53,7 +53,7 @@ Kasa Payment Desk turns Kasa into an open agentic website:
 
 ```bash
 # from a clone of github.com/cognizant-ai-labs/agentic-web
-node skills/agentify-website/scripts/check_partner.mjs https://<host>/kasa_payment_desk
+node skills/agentify-website/scripts/check_partner.mjs https://kasa-agent.onrender.com/kasa_payment_desk
 ```
 
 It loads Kasa's public files and bridge the way another site's browser would, checks the CORS headers, and prints what a calling site gets (`quote_payment_options` and `check_token`).
