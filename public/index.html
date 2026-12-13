@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kasa: price in your currency, get paid in any Solana token</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%231f6f54'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>K</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230a2a20'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>K</text></svg>">
 <link rel="stylesheet" href="/app.css">
 <script type="importmap">{ "imports": {
   "@solana/web3.js": "https://esm.sh/@solana/web3.js@1.98.0",
@@ -12,18 +12,46 @@
 } }</script>
 </head>
 <body>
+<div class="hero">
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="/"><span class="mark">K</span> Kasa</a>
+      <nav class="nav">
+        <a href="#how">How it works</a>
+        <a href="#assistant">Payment desk</a>
+        <a href="/agent-manifest.json">For agents</a>
+        <span class="pill" id="mode">Solana mainnet</span>
+      </nav>
+    </header>
+
+    <div class="hero-body">
+      <div>
+        <span class="eyebrow">Checkout for small shops</span>
+        <h1>Price in hryvnia.<br><em>Get paid in any token.</em></h1>
+        <p class="lead">You set the price in your own currency. Your customer pays with whatever they hold: SOL, JUP, BONK or 1,000 other Solana tokens. You always receive the exact amount in USDC, priced with live Coingecko data.</p>
+        <div class="stats">
+          <div class="stat"><b>15</b><span>local currencies</span></div>
+          <div class="stat"><b>1 signature</b><span>swap + pay</span></div>
+          <div class="stat"><b>0</b><span>funds held by Kasa</span></div>
+        </div>
+      </div>
+      <div class="ticket" aria-hidden="true">
+        <div class="t-head"><span>COFFEE LVIV</span><span>EXAMPLE</span></div>
+        <div class="t-amt">450 ₴</div>
+        <div class="t-sub">2 × flat white · paid in USDC</div>
+        <div class="t-row"><i style="background:#c3a6ff">S</i><span>SOL</span><b>0.05</b><em class="t-ok">fair price</em></div>
+        <div class="t-row"><i style="background:#ffd36e">B</i><span>BONK</span><b>650K</b><em class="t-ok">liquid</em></div>
+        <div class="t-row"><i style="background:#8de0c0">J</i><span>JUP</span><b>16.4</b><em class="t-ok">safe</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="app">
 <div class="wrap">
-  <header class="top">
-    <a class="logo" href="/"><span class="mark">K</span> Kasa</a>
-    <span class="pill" id="mode">Solana mainnet</span>
-  </header>
-
-  <h1>Price in hryvnia. Get paid in any Solana token.</h1>
-  <p class="lead">A checkout for small shops and freelancers. You set the price in your own currency. Your customer pays with whatever they hold: SOL, JUP, BONK or 1,000 other tokens. You always receive the exact amount in USDC, priced with live Coingecko data.</p>
-
   <div class="grid">
     <form class="card" id="form" autocomplete="off">
-      <h2>New payment</h2>
+      <div class="card-title"><h2>New payment</h2><span class="step">STEP 1</span></div>
       <label for="amount">Amount</label>
       <div class="row amount">
         <input id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="450" required>
@@ -52,6 +80,7 @@
         Your payment QR codes appear here.<br>Show them on the counter or send the link.
       </div>
       <div class="hidden" id="inv">
+        <div class="card-title"><h2>Payment ready</h2><span class="step">STEP 2</span></div>
         <div class="sub" id="invTo"></div>
         <div class="big-amount" id="invFiat"></div>
         <div class="sub" id="invUsdc"></div>
@@ -67,10 +96,38 @@
     </section>
   </div>
 
+  <div class="section" id="how">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Your price. Their token. Your USDC.</h2>
+      <p>No exchange account, no custody, no conversion math at the counter.</p>
+    </div>
+    <div class="steps">
+      <div class="feat"><div class="n">1</div><h3>Set a price in hryvnia</h3><p>Pick from 15 currencies. Kasa converts at the live Coingecko USDC rate and makes two QR codes.</p></div>
+      <div class="feat"><div class="n">2</div><h3>Customer picks a token</h3><p>Every token in their wallet, with the exact amount, a fair-price check, liquidity and admin-key warnings.</p></div>
+      <div class="feat"><div class="n">3</div><h3>One signature, USDC lands</h3><p>Jupiter swaps and pays in one transaction, straight to your wallet. Your screen flips to Paid.</p></div>
+    </div>
+    <div class="logos"><span>Coingecko onchain API</span><span>Jupiter routing</span><span>Solana Pay</span><span>Phantom · Solflare · Backpack</span></div>
+  </div>
+
+  <div class="agentic">
+    <div class="agentic-head">
+      <div>
+        <span class="eyebrow">Open agentic website</span>
+        <h2>A payment desk that other AI agents can call.</h2>
+        <p>Ask which tokens in a Solana wallet can pay a hryvnia bill at a fair price, whether a token is safe and liquid enough to accept, or have it create a payment link.</p>
+        <p>A shop's or a guesthouse's assistant can ask Kasa the same question from its own site, and gets an answer grounded in Kasa's live data.</p>
+      </div>
+      <div class="agent-flow" aria-hidden="true">
+        <div>🏨 Guesthouse agent: <code>can wallet 4gtn… pay 450 UAH?</code></div>
+        <div class="arrow">↓ calls kasa_payment_desk</div>
+        <div>💚 Kasa: <code>yes · SOL or JUP · fair price</code></div>
+      </div>
+    </div>
+    <div class="agentic-body">
   <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
     <h2 id="assistant-heading">Ask the Kasa payment desk</h2>
-    <p>Ask which tokens in a Solana wallet can pay a hryvnia bill at a fair price, whether a token is safe and liquid enough to accept, or have it create a payment link. It reads Kasa's live Coingecko, Jupiter and Solana data and never signs or sends a payment. Other sites' assistants can ask it too.</p>
-    <p class="assistant-note">Your messages and this page's data (the open invoice, the form and any wallet or token address you give) go to the LLM provider you choose in the settings below. Payments are always approved by the payer in their own wallet.</p>
+    <p class="assistant-note">It reads Kasa's live Coingecko, Jupiter and Solana data and never signs or sends a payment. Your messages and this page's data (the open invoice, the form and any wallet or token address you give) go to the LLM provider you choose in the settings below. Payments are always approved by the payer in their own wallet.</p>
     <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
     <div id="agent-app">
       <div data-ns-slot="header"></div>
@@ -81,12 +138,15 @@
       <div data-ns-slot="settings"></div>
     </div>
   </section>
+    </div>
+  </div>
 
   <footer>
-    <span>Prices and token data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Coingecko API</a> · Swaps by Jupiter · Built for the Long Tail hackathon</span>
+    <span>Prices and token data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Coingecko API</a> · Swaps by Jupiter · Agent network: <a href="/kasa_payment_desk.network.json">kasa_payment_desk</a></span>
     <span>Kasa never holds funds. Payments go wallet to wallet.</span>
   </footer>
 </div>
+</main>
 <script type="module" src="/js/merchant.js"></script>
 <!-- The assistant boots separately: if it fails, the merchant form above keeps working. -->
 <script type="module" src="/site.js"></script>
